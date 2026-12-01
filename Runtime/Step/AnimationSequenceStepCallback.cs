@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,11 +11,14 @@ namespace LazyCoder.AnimationSequencer
         [HorizontalGroup("AddType")]
         [SerializeField] private AddType _addType = AddType.Append;
 
-        [HorizontalGroup("AddType"), LabelWidth(75), SuffixLabel("Second(s)", true)]
-        [ShowIf("@_addType == AnimationSequenceStep.AddType.Insert"), MinValue(0)]
+        [HorizontalGroup("AddType"), LabelWidth(75), Tooltip("In seconds.")]
+        [ShowIf(nameof(IsInsert)), Min(0)]
         [SerializeField] private float _insertTime = 0.0f;
 
         [SerializeField] private UnityEvent _callback;
+
+        // Inspector condition: Alchemy's ShowIf takes a member name, not an expression.
+        private bool IsInsert => _addType == AddType.Insert;
 
         public override string DisplayName => "Callback";
 

@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -7,7 +7,7 @@ namespace LazyCoder.AnimationSequencer
     [System.Serializable]
     public class AnimationSequenceStepTransformRotate : AnimationSequenceStepTransform
     {
-        [VerticalGroup("Value")]
+        [Group("Value")]
         [SerializeField] private RotateMode _rotateMode = RotateMode.Fast;
 
         public override string DisplayName => base.DisplayName + "Local Rotate";

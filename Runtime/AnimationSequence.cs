@@ -1,5 +1,5 @@
 ﻿using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,8 +26,6 @@ namespace LazyCoder.AnimationSequencer
         }
 
         [Title("Steps")]
-        [ListDrawerSettings(ShowIndexLabels = false, OnBeginListElementGUI = "BeginDrawListElement",
-            OnEndListElementGUI = "EndDrawListElement", AddCopiesLastElement = true)]
         [SerializeReference] private AnimationSequenceStep[] _steps = Array.Empty<AnimationSequenceStep>();
 
         [Title("Settings")]
@@ -37,24 +35,27 @@ namespace LazyCoder.AnimationSequencer
 
         [SerializeField] private ActionOnDisable _actionOnDisable;
 
-        [MinValue(-1)]
+        [Min(-1)]
         [HorizontalGroup("LoopSettings")]
         [SerializeField] private int _loopCount;
 
-        [ShowIf("@_loopCount != 0")]
+        [ShowIf(nameof(IsLooping))]
         [HorizontalGroup("LoopSettings")]
         [SerializeField] private LoopType _loopType;
 
-        [InlineButton("@_isIndependentUpdate = !_isIndependentUpdate",
-            Label = "@_isIndependentUpdate ? \"Independent\" : \"Timescale Based\"")]
+        [HorizontalGroup("Update")]
         [SerializeField] private UpdateType _updateType = UpdateType.Normal;
 
-        [HideInInspector]
+        // Was an Odin inline button on Update Type; Alchemy has none, so it is a plain toggle.
+        [HorizontalGroup("Update"), LabelText("Independent"), LabelWidth(75)]
         [SerializeField] private bool _isIndependentUpdate = false;
 
         [SerializeField] private float _delay;
 
         private Sequence _sequence;
+
+        // Inspector condition: Alchemy's ShowIf takes a member name, not an expression.
+        private bool IsLooping => _loopCount != 0;
 
         private RectTransform _rectTransform;
 
@@ -200,8 +201,7 @@ namespace LazyCoder.AnimationSequencer
             _sequence.SetUpdate(_updateType, _isIndependentUpdate);
         }
 
-        [ButtonGroup(Order = -1, ButtonHeight = 25)]
-        [Button(Name = "", Icon = SdfIconType.PlayFill)]
+        [Button, HorizontalGroup("Preview", -1)]
         public void Play()
         {
             InitSequence();
@@ -228,16 +228,14 @@ namespace LazyCoder.AnimationSequencer
             _sequence?.Restart();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.PauseFill)]
+        [Button, HorizontalGroup("Preview", -1)]
         public void Pause()
         {
             // Do not initialize a new sequence when pausing; only pause if it exists.
             _sequence?.Pause();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.StopFill)]
+        [Button, HorizontalGroup("Preview", -1)]
         public void Stop()
         {
 #if UNITY_EDITOR
@@ -248,24 +246,5 @@ namespace LazyCoder.AnimationSequencer
             _sequence?.Kill();
             _sequence = null;
         }
-
-#if UNITY_EDITOR
-
-        private void BeginDrawListElement(int index)
-        {
-            // Kept for compatibility with any custom editor logic
-            if (index >= 0 && _steps != null && index < _steps.Length)
-                Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index] == null
-                    ? "Null"
-                    : _steps[index].DisplayName);
-        }
-
-        private void EndDrawListElement(int index)
-        {
-            if (index >= 0 && _steps != null && index < _steps.Length)
-                Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
-        }
-
-#endif
     }
 }

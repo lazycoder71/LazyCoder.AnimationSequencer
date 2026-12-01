@@ -1,3 +1,4 @@
+using Alchemy.Editor;
 using DG.DOTweenEditor;
 using UnityEditor;
 using UnityEngine;
@@ -5,12 +6,10 @@ using UnityEngine;
 namespace LazyCoder.AnimationSequencer.Editor
 {
     [CustomEditor(typeof(AnimationSequence))]
-    public class AnimationSequenceInspector : Sirenix.OdinInspector.Editor.OdinEditor
+    public class AnimationSequenceInspector : AlchemyEditor
     {
-        protected override void OnEnable()
+        private void OnEnable()
         {
-            base.OnEnable();
-
             EditorApplication.playModeStateChanged += EditorApplication_PlayModeStateChanged;
 
 #if UNITY_2021_1_OR_NEWER
@@ -20,10 +19,8 @@ namespace LazyCoder.AnimationSequencer.Editor
 #endif
         }
 
-        protected override void OnDisable()
+        private void OnDisable()
         {
-            base.OnDisable();
-
             EditorApplication.playModeStateChanged -= EditorApplication_PlayModeStateChanged;
 
 #if UNITY_2021_1_OR_NEWER

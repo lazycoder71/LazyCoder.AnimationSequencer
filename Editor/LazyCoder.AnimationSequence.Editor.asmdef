@@ -2,6 +2,8 @@
     "name": "LazyCoder.AnimationSequencer.Editor",
     "rootNamespace": "LazyCoder.AnimationSequencer.Editor",
     "references": [
+        "Alchemy",
+        "Alchemy.Editor",
         "LazyCoder.AnimationSequencer"
     ],
     "includePlatforms": [

@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -6,12 +6,12 @@ namespace LazyCoder.AnimationSequencer
     [System.Serializable]
     public abstract class AnimationSequenceStepRectTransform : AnimationSequenceStepAction<RectTransform>
     {
-        [ShowIf("@_changeStartValue")]
+        [ShowIf(nameof(_changeStartValue))]
         [SerializeField] protected Vector3 _valueStart;
 
         [SerializeField] protected Vector3 _value;
 
-        [VerticalGroup("Value")]
+        [Group("Value")]
         [SerializeField] protected bool _snapping = false;
     }
 }

@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -7,7 +7,7 @@ namespace LazyCoder.AnimationSequencer
     [System.Serializable]
     public class AnimationSequenceStepCanvasGroup : AnimationSequenceStepAction<CanvasGroup>
     {
-        [Range(0f, 1f), ShowIf("@_changeStartValue")]
+        [Range(0f, 1f), ShowIf(nameof(_changeStartValue))]
         [SerializeField] private float _alphaStart = 0.0f;
 
         [Range(0f, 1f)]

@@ -1,4 +1,4 @@
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -6,7 +6,7 @@ namespace LazyCoder.AnimationSequencer
     [System.Serializable]
     public abstract class AnimationSequenceStepTransform : AnimationSequenceStepAction<Transform>
     {
-        [ShowIf("@_changeStartValue")]
+        [ShowIf(nameof(_changeStartValue))]
         [SerializeField] protected Vector3 _valueStart;
 
         [SerializeField] protected Vector3 _value;

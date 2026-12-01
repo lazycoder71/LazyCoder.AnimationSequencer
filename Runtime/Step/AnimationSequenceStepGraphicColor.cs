@@ -1,6 +1,6 @@
 using DG.Tweening;
 using LazyCoder.Core;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +9,7 @@ namespace LazyCoder.AnimationSequencer
     [System.Serializable]
     public class AnimationSequenceStepGraphicColor : AnimationSequenceStepAction<Graphic>
     {
-        [ShowIf("@_changeStartValue")]
+        [ShowIf(nameof(_changeStartValue))]
         [SerializeField] private Color _valueStart = Color.white;
 
         [SerializeField] private Color _value = Color.white;

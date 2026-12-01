@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -10,45 +10,46 @@ namespace LazyCoder.AnimationSequencer
         [HorizontalGroup("AddType")]
         [SerializeField] private AddType _addType = AddType.Append;
 
-        [HorizontalGroup("AddType"), LabelWidth(75), SuffixLabel("Second(s)", true)]
-        [ShowIf("@_addType == AnimationSequenceStep.AddType.Insert"), MinValue(0)]
+        [HorizontalGroup("AddType"), LabelWidth(75), Tooltip("In seconds.")]
+        [ShowIf(nameof(IsInsert)), Min(0)]
         [SerializeField] private float _insertTime = 0.0f;
 
-        [HideInInspector]
+        // The SELF / OTHER, Speed Based and Independent toggles were Odin buttons; with Alchemy they are plain toggles.
+        [HorizontalGroup("Owner"), LabelText("Self"), LabelWidth(75)]
         [SerializeField] protected bool _isSelf = true;
 
-        [HorizontalGroup("Owner"), ShowIf("@_isSelf == false"), LabelWidth(75)]
-        [GUIColor("@_owner == null ? new Color(1.0f, 0.2f, 0.2f) : Color.white")]
+        [HorizontalGroup("Owner"), HideIf(nameof(_isSelf)), LabelWidth(75), Required]
         [SerializeField] protected T _owner;
 
-        [HideInInspector]
-        [SerializeField] protected bool _isSpeedBased = false;
-
-        [SuffixLabel("@_isSpeedBased?\"Unit/Second\":\"Second(s)\"")]
-        [InlineButton("@_isSpeedBased = !_isSpeedBased", Label = "@_isSpeedBased ? \"Speed Based\" : \"Duration\"")]
+        [HorizontalGroup("Duration"), Tooltip("Seconds, or units per second when Speed Based is on.")]
         [SerializeField] protected float _duration = 1.0f;
+
+        [HorizontalGroup("Duration"), LabelText("Speed Based"), LabelWidth(90)]
+        [SerializeField] protected bool _isSpeedBased = false;
 
         [SerializeField] private Ease _ease = Ease.Linear;
 
         [HorizontalGroup("Update")]
-        [InlineButton("@_isIndependentUpdate = !_isIndependentUpdate",
-            Label = "@_isIndependentUpdate ? \"Independent\" : \"Timescale Based\"")]
         [SerializeField] protected UpdateType _updateType = UpdateType.Normal;
 
-        [HideInInspector]
+        [HorizontalGroup("Update"), LabelText("Independent"), LabelWidth(75)]
         [SerializeField] private bool _isIndependentUpdate = false;
 
-        [MinValue(0), HorizontalGroup("Loop")]
+        [Min(0), HorizontalGroup("Loop")]
         [SerializeField] private int _loopTime = 0;
 
-        [ShowIf("@_loopTime != 0"), HorizontalGroup("Loop"), LabelWidth(75)]
+        [ShowIf(nameof(IsLooping)), HorizontalGroup("Loop"), LabelWidth(75)]
         [SerializeField] private LoopType _loopType = LoopType.Restart;
 
-        [VerticalGroup("Value")]
+        [Group("Value")]
         [SerializeField] protected bool _relative = true;
 
-        [VerticalGroup("Value")]
+        [Group("Value")]
         [SerializeField] protected bool _changeStartValue = false;
+
+        // Inspector conditions: Alchemy's ShowIf takes a member name, not an expression.
+        private bool IsInsert => _addType == AddType.Insert;
+        private bool IsLooping => _loopTime != 0;
 
         public override string DisplayName =>
             $"{typeof(T).Name} {((_isSelf || _owner == null) ? "(Self)" : _owner.ToString())}: ";
@@ -94,21 +95,5 @@ namespace LazyCoder.AnimationSequencer
         protected abstract Tween GetTween(AnimationSequence animationSequence);
 
         protected abstract Tween GetResetTween(AnimationSequence animationSequence);
-
-        [HorizontalGroup("Owner")]
-        [ShowIf("@_isSelf == true")]
-        [Button("SELF", Stretch = false, ButtonAlignment = 0), GUIColor(0, 1, 0), PropertyOrder(-1)]
-        private void ToggleSelf1()
-        {
-            _isSelf = !_isSelf;
-        }
-
-        [HorizontalGroup("Owner", Width = 65)]
-        [HideIf("@_isSelf == true")]
-        [Button("OTHER", ButtonAlignment = 0), GUIColor(1, 1, 0), PropertyOrder(-1)]
-        private void ToggleSelf2()
-        {
-            _isSelf = !_isSelf;
-        }
     }
 }
