@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -14,7 +14,7 @@ namespace LazyCoder.AnimationSequencer
         [ShowIf(nameof(IsInsert)), Min(0)]
         [SerializeField] private float _insertTime = 0.0f;
 
-        // The SELF / OTHER, Speed Based and Independent toggles were Odin buttons; with Alchemy they are plain toggles.
+        // The SELF / OTHER, Speed Based and Independent toggles were Odin buttons; they are plain toggles now.
         [HorizontalGroup("Owner"), LabelText("Self"), LabelWidth(75)]
         [SerializeField] protected bool _isSelf = true;
 
@@ -47,7 +47,7 @@ namespace LazyCoder.AnimationSequencer
         [Group("Value")]
         [SerializeField] protected bool _changeStartValue = false;
 
-        // Inspector conditions: Alchemy's ShowIf takes a member name, not an expression.
+        // Inspector conditions: ShowIf takes a member name, not an expression.
         private bool IsInsert => _addType == AddType.Insert;
         private bool IsLooping => _loopTime != 0;
 

@@ -1,4 +1,4 @@
-using Alchemy.Editor;
+using LazyCoder.Inspector.Editor;
 using DG.DOTweenEditor;
 using UnityEditor;
 using UnityEngine;
@@ -6,7 +6,7 @@ using UnityEngine;
 namespace LazyCoder.AnimationSequencer.Editor
 {
     [CustomEditor(typeof(AnimationSequence))]
-    public class AnimationSequenceInspector : AlchemyEditor
+    public class AnimationSequenceInspector : InspectorEditor
     {
         private void OnEnable()
         {

@@ -26,8 +26,8 @@
 https://github.com/lazycoder71/LazyCoder.AnimationSequence.git
 ```
 
-Requires [Alchemy](https://github.com/annulusgames/Alchemy) for its inspector attributes. Add it the same way, before this package:
+Requires [LazyCoder.Core](https://github.com/lazycoder71/LazyCoder.Core), which also provides its inspector attributes. Add it the same way, before this package:
 
 ```
-https://github.com/annulusgames/Alchemy.git?path=/Alchemy/Assets/Alchemy
+https://github.com/lazycoder71/LazyCoder.Core.git
 ```

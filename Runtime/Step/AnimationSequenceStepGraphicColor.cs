@@ -1,6 +1,6 @@
 using DG.Tweening;
 using LazyCoder.Core;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 using UnityEngine.UI;
 

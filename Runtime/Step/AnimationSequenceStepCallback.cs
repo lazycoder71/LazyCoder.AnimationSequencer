@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,7 +17,7 @@ namespace LazyCoder.AnimationSequencer
 
         [SerializeField] private UnityEvent _callback;
 
-        // Inspector condition: Alchemy's ShowIf takes a member name, not an expression.
+        // Inspector condition: ShowIf takes a member name, not an expression.
         private bool IsInsert => _addType == AddType.Insert;
 
         public override string DisplayName => "Callback";

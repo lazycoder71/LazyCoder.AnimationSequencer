@@ -1,5 +1,5 @@
 ﻿using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,7 +46,7 @@ namespace LazyCoder.AnimationSequencer
         [HorizontalGroup("Update")]
         [SerializeField] private UpdateType _updateType = UpdateType.Normal;
 
-        // Was an Odin inline button on Update Type; Alchemy has none, so it is a plain toggle.
+        // Was an Odin inline button on Update Type; kept as a plain toggle.
         [HorizontalGroup("Update"), LabelText("Independent"), LabelWidth(75)]
         [SerializeField] private bool _isIndependentUpdate = false;
 
@@ -54,7 +54,7 @@ namespace LazyCoder.AnimationSequencer
 
         private Sequence _sequence;
 
-        // Inspector condition: Alchemy's ShowIf takes a member name, not an expression.
+        // Inspector condition: ShowIf takes a member name, not an expression.
         private bool IsLooping => _loopCount != 0;
 
         private RectTransform _rectTransform;

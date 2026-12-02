@@ -2,7 +2,6 @@
     "name": "LazyCoder.AnimationSequencer",
     "rootNamespace": "LazyCoder.AnimationSequencer",
     "references": [
-        "Alchemy",
         "LazyCoder.Core",
         "DOTween.Modules"
     ],

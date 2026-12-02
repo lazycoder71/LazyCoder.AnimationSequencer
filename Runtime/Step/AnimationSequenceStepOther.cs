@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
@@ -16,7 +16,7 @@ namespace LazyCoder.AnimationSequencer
 
         [SerializeField] private AnimationSequence _other;
 
-        // Inspector condition: Alchemy's ShowIf takes a member name, not an expression.
+        // Inspector condition: ShowIf takes a member name, not an expression.
         private bool IsInsert => _addType == AddType.Insert;
 
         public override string DisplayName => "Other Animation Sequence";

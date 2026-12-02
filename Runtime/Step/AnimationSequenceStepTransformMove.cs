@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.AnimationSequencer
